@@ -1,0 +1,322 @@
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>SONIC RUN v31</title><style>
+*{box-sizing:border-box}body{margin:0;background:#101827;color:white;font:16px Tahoma,Arial,sans-serif;overflow:hidden;touch-action:none}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}#panel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:linear-gradient(180deg,#07101c55,#07101ce8);text-align:center;padding:12px}h1{font:italic 900 clamp(36px,9vw,76px) Arial;margin:0;color:#e4f4ff;text-shadow:0 3px 0 #12518c,0 0 24px #3998ff}button{border:2px solid #ffffff80;border-radius:7px;padding:12px 24px;color:white;font:bold 19px Arial;min-width:130px;background:linear-gradient(135deg,#1478cb,#104274);cursor:pointer}#shop,#unlock{background:linear-gradient(135deg,#bc8a27,#715015)}#back{background:#465c77}#hud{position:absolute;top:10px;left:12px;right:12px;display:none;justify-content:space-between;font:bold 18px Arial;text-shadow:1px 2px #000;pointer-events:none}#shopview{display:none;background:#101e31;padding:15px;border:2px solid #d5a633;border-radius:10px}p{margin:4px}#hint{font-size:13px;color:#d4e7ff}button:disabled{opacity:.55}
+#shopview{width:min(94vw,480px);max-height:85vh;overflow:auto;touch-action:pan-y;text-align:center;background:linear-gradient(150deg,#173b61,#101c30);border:2px solid #e4b54e;box-shadow:0 8px 32px #0008}#shopview h2{margin:0;color:#ffd47c;font:italic 900 28px Arial}#catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}.item{border:1px solid #6888a9;border-radius:9px;padding:8px;background:#102239;display:flex;flex-direction:column;align-items:center;gap:5px}.item button{min-width:0;width:100%;font-size:13px;padding:7px;background:linear-gradient(135deg,#bd8b28,#715015)}.item .portrait{width:36px;height:36px;border-radius:50%;border:2px solid #ffffff88;box-shadow:inset -5px -5px 8px #0005}.item small{color:#c4d9ee}#shopmsg{min-height:20px;color:#ffe29a}#back{margin-top:5px}#panel:has(#shopview[style*="block"]){background:#07101cdb}#shopview button:disabled{opacity:.55}
+.item .portrait{width:72px;height:72px;border-radius:10px;overflow:hidden}.portrait svg{display:block;width:100%;height:100%}
+#wheelbtn{background:linear-gradient(135deg,#d49c30,#824b12)}#wheelview{display:none;width:min(94vw,420px);max-height:88vh;overflow:auto;touch-action:pan-y;background:#13243b;border:2px solid #e4b54e;border-radius:12px;padding:12px;text-align:center}#wheelview h2{color:#ffd47c;margin:4px}#wheelwrap{position:relative;width:min(62vw,28vh,240px);aspect-ratio:1;margin:12px auto}#wheelwrap:before{content:'▼';position:absolute;top:-14px;left:50%;transform:translateX(-50%);z-index:2;color:#fff;text-shadow:0 2px 3px #000;font-size:25px}#wheel{width:100%;height:100%;border:5px solid #e8bb54;border-radius:50%;position:relative;transition:transform 2.8s cubic-bezier(.12,.7,.12,1);box-shadow:0 0 15px #e4b54e77}#wheel span{position:absolute;left:50%;top:50%;font:bold 12px Tahoma;color:white;text-shadow:0 1px 3px #000;white-space:nowrap;transform-origin:0 0}#wheelresult{min-height:25px;color:#ffe29a}#wheelview button{margin:4px}#panel:has(#wheelview[style*="block"]){background:#07101cdb}#missionbtn{background:linear-gradient(135deg,#237c91,#17445e)}#missionview{display:none;width:min(94vw,420px);max-height:85vh;overflow:auto;touch-action:pan-y;background:#13243b;border:2px solid #e4b54e;border-radius:12px;padding:12px;text-align:center}#missionview h2{color:#ffd47c;margin:4px}#panel:has(#missionview[style*="block"]){background:#07101cdb}#missionlist{display:grid;gap:8px;margin:10px 0}.mission{padding:10px;border:1px solid #6888a9;border-radius:8px;background:#102239}.mission button{font-size:14px;padding:7px;margin-top:6px}.track{height:8px;background:#293b51;border-radius:8px;overflow:hidden;margin:6px 0}.track i{display:block;height:100%;background:#e8b84c}#missionmsg{color:#ffe29a}#panel:has(#shopview[style*="block"]) #missionbtn,#panel:has(#wheelview[style*="block"]) #missionbtn{display:none}#panel:has(#missionview[style*="block"]) #start,#panel:has(#missionview[style*="block"]) #shop,#panel:has(#missionview[style*="block"]) #wheelbtn,#panel:has(#missionview[style*="block"]) #missionbtn,#panel:has(#missionview[style*="block"]) #wallet,#panel:has(#missionview[style*="block"]) #hint,#panel:has(#missionview[style*="block"]) #storage{display:none}#settingsbtn{background:linear-gradient(135deg,#536b89,#293a52)}#settingsview{display:none;width:min(94vw,420px);max-height:88vh;overflow:auto;touch-action:pan-y;background:#13243b;border:2px solid #e4b54e;border-radius:12px;padding:14px;text-align:right}#settingsview h2{color:#ffd47c;margin:4px;text-align:center}.settingrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid #52647a}.settingrow input{width:22px;height:22px}.settingrow select{font:inherit;background:#203854;color:white;padding:6px;border-radius:5px}#panel:has(#settingsview[style*="block"])> :not(#settingsview):not(h1){display:none}#panel:has(#settingsview[style*="block"]){background:#07101cdb}#settingsview button{display:block;margin:10px auto 0}#settingsnote{font-size:13px;color:#c4d9ee;text-align:center}</style><style>
+/* Main menu: spread navigation around the screen, not in a row. */
+#panel:not(:has(:is(#shopview,#wheelview,#missionview,#settingsview,#recordsview,#worldview)[style*="block"])) {padding:0;}
+#panel:not(:has(:is(#shopview,#wheelview,#missionview,#settingsview,#recordsview,#worldview)[style*="block"])) h1 {position:absolute;top:8%;left:50%;transform:translateX(-50%);white-space:nowrap;}
+#panel:not(:has(:is(#shopview,#wheelview,#missionview,#settingsview,#recordsview,#worldview)[style*="block"])) #status {position:absolute;top:calc(8% + clamp(42px,10vw,84px));left:15%;right:15%;font-size:13px;}
+#panel:not(:has(:is(#shopview,#wheelview,#missionview,#settingsview,#recordsview,#worldview)[style*="block"])) > button {position:absolute;min-width:0;width:clamp(88px,19vw,145px);min-height:44px;padding:8px 5px;font-size:clamp(12px,2.4vw,18px);margin:0;}
+#panel:not(:has(:is(#shopview,#wheelview,#missionview,#settingsview,#recordsview,#worldview)[style*="block"])) #start {left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(120px,28vw,210px);min-height:54px;font-size:24px;}
+#panel:not(:has(:is(#shopview,#wheelview,#missionview,#settingsview,#recordsview,#worldview)[style*="block"])) #shop {right:3%;top:5%;}
+#panel:not(:has(:is(#shopview,#wheelview,#missionview,#settingsview,#recordsview,#worldview)[style*="block"])) #settingsbtn {left:3%;top:5%;}
+#panel:not(:has(:is(#shopview,#wheelview,#missionview,#settingsview,#recordsview,#worldview)[style*="block"])) #worldbtn {right:3%;bottom:18%;}
+#panel:not(:has(:is(#shopview,#wheelview,#missionview,#settingsview,#recordsview,#worldview)[style*="block"])) #recordsbtn {left:3%;bottom:18%;}
+#panel:not(:has(:is(#shopview,#wheelview,#missionview,#settingsview,#recordsview,#worldview)[style*="block"])) #missionbtn {right:3%;top:35%;}
+#panel:not(:has(:is(#shopview,#wheelview,#missionview,#settingsview,#recordsview,#worldview)[style*="block"])) #wheelbtn {left:3%;top:35%;}
+#panel:not(:has(:is(#shopview,#wheelview,#missionview,#settingsview,#recordsview,#worldview)[style*="block"])) #wallet {position:absolute;bottom:9%;left:20%;right:20%;}
+#panel:not(:has(:is(#shopview,#wheelview,#missionview,#settingsview,#recordsview,#worldview)[style*="block"])) #hint {position:absolute;bottom:2%;left:5%;right:5%;font-size:11px;}
+#panel:not(:has(:is(#shopview,#wheelview,#missionview,#settingsview,#recordsview,#worldview)[style*="block"])) #storage {position:absolute;bottom:5%;left:20%;right:20%;}
+#panel:has(:is(#shopview,#wheelview,#missionview,#settingsview,#recordsview,#worldview)[style*="block"]) > :not(h1):not(#shopview[style*="block"]):not(#wheelview[style*="block"]):not(#missionview[style*="block"]):not(#settingsview[style*="block"]):not(#recordsview[style*="block"]):not(#worldview[style*="block"]) {display:none!important;}
+@media(max-height:430px){#panel:not(:has(:is(#shopview,#wheelview,#missionview,#settingsview,#recordsview,#worldview)[style*="block"])) h1{top:3%;font-size:clamp(25px,8vh,44px)}#panel:not(:has(:is(#shopview,#wheelview,#missionview,#settingsview,#recordsview,#worldview)[style*="block"])) #status{top:16%;font-size:11px}#panel:not(:has(:is(#shopview,#wheelview,#missionview,#settingsview,#recordsview,#worldview)[style*="block"])) > button{min-height:34px}#panel:not(:has(:is(#shopview,#wheelview,#missionview,#settingsview,#recordsview,#worldview)[style*="block"])) #start{min-height:42px}}
+</style><style>#panel[style*="display: none"]{display:none!important;pointer-events:none!important} #game{touch-action:none} #hud{pointer-events:none}#panel{background:linear-gradient(180deg,#07101c15,#07101caa)}h1{color:#e8faff;text-shadow:0 3px 0 #12518c,0 6px 0 #123a64,0 0 24px #3998ff;letter-spacing:1px}#start{background:linear-gradient(180deg,#39b9ff,#0872c8 55%,#064783);border-color:#a4e7ff;box-shadow:0 4px 0 #053d70,0 0 20px #2b9fff66}#shop{box-shadow:0 3px 0 #654414}button:active{transform:translateY(2px)}
+</style><canvas id="game"></canvas><div id="hud"><span id="score">0</span><span id="rings">◉ 0</span></div><div id="panel"><h1>SONIC RUN</h1><p id="status">نسخه آزمایشی ۳۲ | آماده بازی</p><button id="start">START</button><button id="shop">SHOP</button><button id="missionbtn">🎯 مأموریت‌های روزانه</button><button id="wheelbtn">🎡 گردونه جایزه</button><button id="worldbtn">🌍 انتخاب محیط</button><div id="worldview"><h2>انتخاب محیط</h2><p id="worldbalance"></p><div id="worldlist"></div><p id="worldmsg" role="status"></p><button id="worldback">بازگشت</button></div><button id="recordsbtn">🏆 رکوردها</button><button id="settingsbtn">⚙ تنظیمات</button><div id="recordsview"><h2>رکوردهای بازی</h2><p id="recordbest"></p><p id="recordprev"></p><h3>۵ رکورد برتر</h3><ol id="recordlist"></ol><button id="recordsback">بازگشت</button></div><div id="settingsview"><h2>تنظیمات بازی</h2><div class="settingrow"><label for="soundopt">صدای دکمه‌ها</label><input id="soundopt" type="checkbox"></div><div class="settingrow"><label for="vibopt">لرزش دکمه‌ها</label><input id="vibopt" type="checkbox"></div><div class="settingrow"><label for="qualityopt">کیفیت تصویر</label><select id="qualityopt"><option value="1">سبک</option><option value="1.5">متوسط</option><option value="2">بالا</option></select></div><p id="settingsnote">تنظیمات روی همین دستگاه ذخیره می‌شوند.</p><button id="resetsettings">بازگشت به تنظیمات اولیه</button><button id="settingsback">بازگشت</button></div><div id="wheelview"><h2>گردونه جایزه</h2><p>هر روز یک چرخش رایگان</p><div id="wheelwrap"><div id="wheel"></div></div><p id="wheelresult" role="status"></p><button id="spin">چرخش</button><button id="wheelback">بازگشت</button></div><div id="missionview"><h2>مأموریت‌های روزانه</h2><p id="missiondate"></p><div id="missionlist"></div><p id="missionmsg" role="status"></p><button id="missionback">بازگشت</button></div><p id="wallet" dir="rtl"></p><p id="storage" style="font-size:12px"></p><div id="shopview"><h2>SHOP</h2><p id="balance"></p><div id="catalog"></div><p id="shopmsg" role="status"></p><button id="back">بازگشت</button></div><p id="hint">سوایپ چپ و راست: تغییر مسیر | بالا: پرش | پایین: سر خوردن</p></div><script>
+const c=document.querySelector('canvas');let g=c.getContext('2d');const $=id=>document.getElementById(id);var qualityLimit=1.5;let W,H;function resize(){let d=Math.min(devicePixelRatio||1, (typeof qualityLimit==="number"?qualityLimit:2));W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0)}onresize=resize;resize();
+let save={coins:0,shadow:false,hero:'sonic',best:0};try{Object.assign(save,JSON.parse(localStorage.getItem('sonicrun')||'{}'))}catch(e){}let storageOK=true;function persist(){try{localStorage.setItem('sonicrun',JSON.stringify(save));storageOK=true}catch(e){storageOK=false}refreshWallet()}function refreshWallet(){$('wallet').textContent='🪙 موجودی سکه: '+save.coins;$('storage').textContent=storageOK?'':'ذخیره دائمی در این مرورگر در دسترس نیست؛ سکه‌ها فقط تا بسته شدن بازی می‌مانند.'}try{localStorage.setItem('sonicrun',JSON.stringify(save))}catch(e){storageOK=false}refreshWallet();
+function ability(id){
+ if(id==='sonic'||id==='sonic2'||id==='sonic3'||id==='sonic4'||id==='sonic5'||id==='sonic6')return {name:'امتیاز سرعت: ۱۵٪ امتیاز مسافت بیشتر',score:1.15};
+ if(id.startsWith('tails')||id==='ray')return {name:'پرواز: پرش ۳۰٪ طولانی‌تر',jump:1.3};
+ if(id.startsWith('shadow')||id==='superShadow')return {name:'سپر آغازین: یک سپر اضافه',shield:1};
+ if(id==='superSonic')return {name:'حالت سوپر: دو سپر آغازین',shield:2};
+ if(id.startsWith('knuckles')||id.startsWith('mighty')||id==='omega')return {name:'مقاومت: یک سپر اضافه',shield:1};
+ if(id.startsWith('amy')||id.startsWith('blaze')||id.startsWith('silver')||id==='cream')return {name:'پرش بلند: ۲۰٪ زمان بیشتر',jump:1.2};
+ if(id.startsWith('rouge')||id.startsWith('metal')||id.startsWith('jet')||id==='wave'||id==='storm')return {name:'حالت سرعت: ۱۰٪ امتیاز مسافت بیشتر',score:1.1};
+ return {name:'امتیاز ویژه: ۵٪ امتیاز مسافت بیشتر',score:1.05};
+}
+let power=ability('sonic');
+let magnetTime=0;let shield=0;let playing=false,lane=0,visual=0,dist=0,earned=0,items=[],spawn=0,jump=0,last=0,clock=0,grace=0,slide=0;const rand=n=>Math.floor(Math.random()*n);function start(){bossClock=0;bossLeft=0;bossWins=0;bossWave=0;boxCount=0;let overlay=$('endOverlay');if(overlay)overlay.style.display='none';last=0;power=ability(save.hero||'sonic');shield=(Number(save.shieldLevel)||0)+(power.shield||0);playing=true;lane=visual=0;dist=earned=jump=slide=0;boostMeter=0;boostTime=0;magnetTime=0;items=[];spawn=.9;grace=0;$('panel').style.display='none';$('hud').style.display='flex'}function finish(){if(!playing)return;playing=false;save.coins+=earned;daily().runs++;daily().distance+=Math.floor(dist);save.previous=Number(save.best)||0;save.history=Array.isArray(save.history)?save.history:[];save.history.push(Math.floor(dist));save.history.sort((a,b)=>b-a);save.history=save.history.slice(0,5);save.best=Math.max(save.best,Math.floor(dist));persist();$('hud').style.display='none';$('panel').style.display='flex';$('status').textContent='پایان بازی | سکه این دور: '+earned+' | رکورد: '+save.best;$('start').textContent='PLAY'}
+// Shop data: purchases and selections persist in the existing save.
+if(!Array.isArray(save.owned))save.owned=[];if(save.shieldLevel==null)save.shieldLevel=0;if(save.ringLevel==null)save.ringLevel=0;
+const products=[{id:'sonic',name:'سونیک',color:'#167edc',price:0},{id:'shadow',name:'شدو',color:'#343344',price:50},{id:'superSonic',name:'سوپر سونیک',color:'#eab72b',price:150},{id:'superShadow',name:'سوپر شدو',color:'#e3c36a',price:200}];
+// Prototype roster: named characters and cosmetic variants, not unique 3D models.
+const extras=[
+['tails','تیلز','#e8a43c'],['knuckles','ناکلس','#c83d42'],['amy','اِیمی','#ed75a1'],['silver','سیلور','#aab9ca'],['blaze','بلیز','#8756bc'],['rouge','روژ','#d5d4e4'],['cream','کریم','#e8c48a'],['esp','اِسپیـو','#a25b9f'],['charmy','چارمی','#edbd32'],['vector','وکتور','#46aa69'],['omega','اُمگا','#b63c3c'],['big','بیگ','#8462ac'],['chao','چائو','#64c7e4'],['metal','متال سونیک','#345c9e'],['jet','جت','#41a45b'],['wave','ویو','#b18aab'],['storm','استورم','#8c8f99'],['mighty','مایتی','#d44b42'],['ray','ری','#e9c34c'],['mephiles','مفیلس','#657b77'],['rouge2','روژ شب','#685981'],['sonic2','سونیک کلاسیک','#2454c2'],['sonic3','سونیک نئونی','#12b6d2'],['sonic4','سونیک طلایی','#e8b63d'],['sonic5','سونیک یخی','#8bd7ef'],['sonic6','سونیک آتشی','#e66531'],['shadow2','شدو قرمز','#a52538'],['shadow3','شدو نئونی','#7433b3'],['shadow4','شدو نقره‌ای','#8c9aaa'],['tails2','تیلز طلایی','#e9bd48'],['knuckles2','ناکلس تیره','#8b2638'],['amy2','ایمی نئونی','#e654bd'],['silver2','سیلور یخی','#9ed8e8'],['blaze2','بلیز آتشین','#d24e80'],['metal2','متال طلایی','#c6a346'],['chao2','چائو سبز','#68bc94'],['jet2','جت طلایی','#c5a245'],['mighty2','مایتی آبی','#3964a6']];
+extras.forEach(([id,name,color],i)=>products.push({id,name,color,price:75+i*15}));
+function owned(id){return id==='sonic'||(id==='shadow'&&save.shadow===true)||save.owned.includes(id)}
+if(save.shadow===true&&!save.owned.includes('shadow'))save.owned.push('shadow');
+if(!products.some(p=>p.id===save.hero)||!owned(save.hero))save.hero='sonic';
+// Lightweight original vector portraits, embedded so the shop works offline.
+function portrait(id,color){
+ const base=id.replace(/[2-6]$/,'');
+ const dark=base==='shadow'||base==='mephiles', fox=base==='tails'||base==='ray', robot=base==='metal'||base==='omega', bat=base==='rouge', cat=base==='blaze'||base==='big', rabbit=base==='cream', bird=['jet','wave','storm'].includes(base), croc=base==='vector', bee=base==='charmy', echidna=base==='knuckles'||base==='mighty';
+ const ink='#101b30', skin=dark?'#e6bb93':fox?'#ffe2a8':robot?'#aabed2':'#f3c6a0';
+ let shape='';
+ if(robot) shape=`<path d="M20 31 12 12 35 23 48 10 60 23 84 12 76 34 85 48 76 71 48 82 20 70 11 48Z"/>`;
+ else if(rabbit) shape=`<path d="M27 37 Q7 1 23 3 Q39 4 41 29 Q48 22 56 29 Q60 2 76 3 Q90 5 69 38 Q85 48 76 69 Q65 83 48 82 Q24 81 18 64 Q13 47 27 37Z"/>`;
+ else if(bird) shape=`<path d="M22 40 14 21 34 26 40 7 52 23 71 9 67 29 86 31 75 47 81 64 63 78 35 79 17 64Z"/>`;
+ else if(bat) shape=`<path d="M22 38 3 13 5 55 21 63 27 72 69 72 77 63 92 55 93 13 73 38 68 18 52 28 34 18Z"/>`;
+ else if(echidna) shape=`<path d="M18 42 13 26 30 18 48 13 69 19 83 29 78 43 88 71 72 67 69 83 56 72 43 83 30 72 15 79 20 62 8 66Z"/>`;
+ else if(croc) shape=`<path d="M17 38 24 22 40 16 48 7 56 18 70 22 78 39 85 51 79 70 63 79 31 77 16 64Z"/>`;
+ else if(fox||cat) shape=`<path d="M18 41 13 10 35 25 48 21 62 25 83 10 78 42 Q88 57 77 71 L62 81 34 81 18 70 8 56Z"/>`;
+ else shape=`<path d="M19 38 12 17 33 25 39 9 51 22 66 8 66 26 85 17 77 40 86 51 77 61 85 70 66 70 68 81 48 75 28 81 30 70 11 72 19 59 10 50Z"/>`;
+ let extra='';
+ if(dark)extra+=`<path d="M39 18 48 28 57 16 53 34 44 34Z" fill="#e33c48" stroke="none"/>`;
+ if(bat)extra+=`<path d="M8 22 20 43 9 48 M88 22 76 43 87 48" fill="#ea87ac" stroke="none"/>`;
+ if(base==='amy')extra+=`<path d="M24 28 Q48 9 72 28 L69 35 Q47 23 27 35Z" fill="#d83256"/>`;
+ if(base==='silver')extra+=`<path d="M29 27 27 6 42 22 49 2 56 22 71 7 66 29" fill="${color}"/>`;
+ if(base==='blaze')extra+=`<path d="M44 21 48 12 52 21 48 26Z" fill="#e7c46a"/>`;
+ if(base==='charmy')extra+=`<path d="M24 25 Q10 5 17 3 Q28 5 33 22 M63 22 Q70 4 80 3 Q86 8 72 26" fill="#dfb64b"/>`;
+ if(robot)extra+=`<path d="M19 41 45 45 48 53 51 45 77 41 70 58 51 59 48 55 45 59 26 58Z" fill="#f04b52"/>`;
+ else extra+=`<path d="M21 43 Q30 34 45 44 L48 50 51 44 Q66 34 75 43 L70 60 Q58 65 49 55 Q38 65 26 60Z" fill="#f7f5eb"/><ellipse cx="37" cy="50" rx="4" ry="8" fill="${dark?'#db3447':'#245f54'}"/><ellipse cx="59" cy="50" rx="4" ry="8" fill="${dark?'#db3447':'#245f54'}"/>`;
+ return `<svg viewBox="0 0 96 96" role="img" aria-label="تصویر ${id}" xmlns="http://www.w3.org/2000/svg"><rect width="96" height="96" rx="10" fill="#20334e"/><g fill="${color}" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round">${shape}${extra}<path d="M27 62 Q36 55 48 62 Q60 55 69 62 Q70 76 48 79 Q26 76 27 62Z" fill="${skin}"/><ellipse cx="48" cy="61" rx="6" ry="4" fill="${ink}"/><path d="M42 70 Q49 74 56 69" fill="none" stroke-width="1.7"/></g></svg>`;
+}
+
+function updateShop(){ $('balance').textContent='42 شخصیت | 🪙 موجودی: '+save.coins+' | انتخاب: '+(products.find(p=>p.id===save.hero)||products[0]).name+' | '+ability(save.hero||'sonic').name;let cat=$('catalog');cat.replaceChildren();
+function tile(name,color,detail,action,label,disabled,id){let el=document.createElement('div');el.className='item';let icon=document.createElement('div');icon.className='portrait';icon.style.background=color;icon.innerHTML=portrait(id||'upgrade',color);let title=document.createElement('strong');title.textContent=name;let sub=document.createElement('small');sub.textContent=detail;let btn=document.createElement('button');btn.textContent=label;btn.disabled=disabled;btn.onclick=action;el.append(icon,title,sub,btn);cat.append(el)}
+for(let p of products){let has=owned(p.id),selected=save.hero===p.id;tile(p.name,p.color,(has?'آزاد شده':'🪙 '+p.price)+' | '+ability(p.id).name,()=>{if(has){save.hero=p.id;$('shopmsg').textContent='شخصیت انتخاب شد.'}else if(save.coins>=p.price){save.coins-=p.price;if(p.id==='shadow')save.shadow=true;else save.owned.push(p.id);save.hero=p.id;$('shopmsg').textContent='خرید موفق!'}else{$('shopmsg').textContent='سکه کافی نیست.';return}persist();updateShop()},selected?'انتخاب شده':has?'انتخاب':'خرید',selected||(!has&&save.coins<p.price),p.id)}
+for(let u of [{key:'shieldLevel',name:'سپر',color:'#4bc5e8',price:40},{key:'ringLevel',name:'ضریب سکه',color:'#e9ae32',price:60}]){let level=save[u.key],cost=u.price*(level+1);tile(u.name,u.color,'سطح '+level+'/3'+(level<3?' | 🪙 '+cost:''),()=>{if(save[u.key]>=3||save.coins<cost)return;save.coins-=cost;save[u.key]++;persist();$('shopmsg').textContent='ارتقا انجام شد.';updateShop()},level>=3?'کامل':'ارتقا',level>=3||save.coins<cost)} }
+$('shop').onclick=()=>{$('shopview').style.display='block';$('shopmsg').textContent='';$('wallet').style.display='none';$('start').style.display=$('shop').style.display=$('hint').style.display='none';$('wheelbtn').style.display='none';updateShop()};$('back').onclick=()=>{$('shopview').style.display='none';$('wallet').style.display='block';$('start').style.display=$('shop').style.display=$('hint').style.display='block';$('wheelbtn').style.display='block'};$('start').onclick=start;
+function move(dx,up){if(!playing)return;if(up===true&&jump<=0){slide=0;jump=.85*(power.jump||1)}else if(up===-1&&jump<=0){slide=.9}else if(dx)lane=Math.max(-1,Math.min(1,lane+dx))}let sx=0,sy=0,active=false;c.addEventListener('pointerdown',e=>{if(!playing)return;sx=e.clientX;sy=e.clientY;active=true;c.setPointerCapture(e.pointerId)});c.addEventListener('pointerup',e=>{if(!active)return;active=false;let dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>24&&Math.abs(dx)>Math.abs(dy))move(Math.sign(dx),false);else if(dy<-22)move(0,true);else if(dy>22)move(0,-1)});c.addEventListener('pointercancel',()=>active=false);onkeydown=e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft')move(-1,false);if(e.key==='ArrowRight')move(1,false);if(e.key==='ArrowDown')move(0,-1);if(e.key==='ArrowUp'||e.key===' ')move(0,true)};
+function poly(p,color){g.fillStyle=color;g.beginPath();p.forEach((v,i)=>i?g.lineTo(...v):g.moveTo(...v));g.closePath();g.fill()}function circle(x,y,r,color){if(r<=0)return;g.fillStyle=color;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()}function ellipse(x,y,rx,ry,color){g.fillStyle=color;g.beginPath();g.ellipse(x,y,rx,ry,0,0,7);g.fill()}function proj(l,z){let t=1-z;return [W/2+l*W*.25*t,H*.30+H*.62*t]}
+function road(){
+let world=save.world||'city';
+let sky=g.createLinearGradient(0,0,0,H*.48);let skyColors=world==='forest'?['#173b53','#5598a0','#f0c88e']:world==='beach'?['#2371a2','#79c7db','#ffe1a3']:['#167cc2','#72d9f4','#ffe2a1'];sky.addColorStop(0,skyColors[0]);sky.addColorStop(.55,skyColors[1]);sky.addColorStop(1,skyColors[2]);g.fillStyle=sky;g.fillRect(0,0,W,H);
+// Soft cloud banks and distant atmospheric light.
+for(let i=0;i<7;i++){let x=W*((i*.173+.04)%1),y=H*(.07+(i*7%5)*.032),r=H*(.035+(i%3)*.008);g.save();g.globalAlpha=.43;let cloud=g.createRadialGradient(x,y,0,x,y,r*2.7);cloud.addColorStop(0,'#ffffff');cloud.addColorStop(1,'#ffffff00');g.fillStyle=cloud;g.fillRect(x-r*3,y-r*1.5,r*6,r*3);g.restore();}
+// Sun and layered distant hills.
+let sx=W*.72,sy=H*.21;circle(sx,sy,H*.052,'#ffd3a1');
+for(let layer=0;layer<3;layer++){let base=H*(.32+layer*.025),p=[[0,base]];for(let i=0;i<=24;i++)p.push([W*i/24,base-H*(.025+((i*17+layer*7)%13)*.003)]);p.push([W,base+H*.08],[0,base+H*.08]);poly(p,['#90b8cc','#5b8ba8','#386985'][layer]);}
+if(world==='forest'){for(let i=0;i<38;i++){let x=i*W/37,y=H*.38,h=H*(.035+(i*13%17)*.004),w=W*.025;poly([[x-w,y],[x,y-h],[x+w,y]],i%2?'#285b49':'#39745a');}}
+else if(world==='beach'){g.fillStyle='#267e9b';g.fillRect(0,H*.345,W,H*.04);for(let i=0;i<18;i++){g.fillStyle='#a5dce2';g.fillRect((i*71%100)/100*W,H*(.35+(i%4)*.006),W*.035,1);}}
+else for(let layer=0;layer<2;layer++){let base=H*(.34+layer*.035);for(let i=0;i<32;i++){let x=i*W/30,w=W/34,h=H*(.035+((i*37+layer*13)%19)/180);g.fillStyle=layer?'#346786':'#6196ad';g.fillRect(x,base-h,w,h);if(layer)for(let j=0;j<4;j++){g.fillStyle=(i+j)%3?'#dca76a99':'#77c6ee99';g.fillRect(x+w*.2,base-h+5+j*7,Math.max(1,w*.15),2)}}}
+// Ground outside the track, with layered stone and grass.
+let land=g.createLinearGradient(0,H*.36,0,H);land.addColorStop(0,world==='beach'?'#d7b87d':'#5a9562');land.addColorStop(.5,world==='beach'?'#b98e55':'#397f53');land.addColorStop(1,world==='beach'?'#78583d':'#235c43');g.fillStyle=land;g.fillRect(0,H*.37,W,H*.63);
+// Small parallax scenery outside the running lanes.
+let sceneryPhase=(dist*.012)%(1/10);
+for(let k=10;k>=0;k--){let z=k/10+sceneryPhase;if(z>=.98)continue;let t=1-z;
+ for(let side of [-1,1]){let [x,y]=proj(side*2.15,z),h=t*H*.15,w=t*W*.035;
+ if(world==='forest'){
+  g.fillStyle='#594837';g.fillRect(x-w*.12,y-h*.45,w*.24,h*.45);
+  poly([[x-w,y-h*.28],[x,y-h],[x+w,y-h*.28]],'#245c46');
+  poly([[x,y-h],[x+w,y-h*.28],[x,y-h*.4]],'#408460');
+ }else if(world==='beach'){
+  g.strokeStyle='#79563a';g.lineWidth=Math.max(1,w*.15);g.beginPath();g.moveTo(x,y);g.lineTo(x+w*.2,y-h*.7);g.stroke();
+  for(let j=-1;j<=1;j++)poly([[x+w*.2,y-h*.7],[x+w*(.2+j),y-h*.95],[x+w*(.2+j*1.3),y-h*.65]],'#438657');
+ }else{
+  poly([[x-w,y],[x-w,y-h],[x+w*.45,y-h],[x+w*.45,y]],'#26394f');
+  poly([[x+w*.45,y-h],[x+w*.8,y-h*.83],[x+w*.8,y],[x+w*.45,y]],'#40536b');
+  g.fillStyle='#75c9e8';for(let j=0;j<3;j++)g.fillRect(x-w*.65,y-h*(.8-j*.2),w*.7,Math.max(1,h*.035));
+ }
+ }}
+function strip(l1,l2,z1,z2,color){poly([proj(l1,z1),proj(l2,z1),proj(l2,z2),proj(l1,z2)],color)}
+let top=H*.30,bot=H*.98;poly([[W*.46,top],[W*.54,top],[W,bot],[0,bot]],'#596171');
+poly([proj(-1.5,1),proj(1.5,1),proj(1.5,0),proj(-1.5,0)],'#252e40');
+let asphalt=g.createLinearGradient(0,top,0,H);asphalt.addColorStop(0,'#779bb1');asphalt.addColorStop(.5,'#405e77');asphalt.addColorStop(1,'#263b53');strip(-1.45,1.45,1,0,asphalt);
+// Moving pavement seams, shoulder tiles and lane markings.
+let phase=(dist*.018)%(1/18);for(let k=0;k<19;k++){let z=k/18+phase;if(z>1)continue;let near=Math.max(0,z-.012);for(let side of [-1,1]){strip(side*1.35,side*1.5,near,z,k%2?'#a78358':'#506579');strip(side*1.5,side*1.64,near,z,'#66717a');}for(let l of [-.5,.5])strip(l-.012,l+.012,Math.max(0,z-.032),z,'#b3c2d0');}
+for(let side of [-1,1]){strip(side*1.29,side*1.31,1,0,'#e3bc76');strip(side*1.49,side*1.51,1,0,'#58bfe8');}
+// Reflective lane studs and alternating track edge panels.
+let studPhase=(dist*.024)%(1/12);for(let k=12;k>=0;k--){let z=k/12+studPhase;if(z>=.98)continue;let t=1-z;for(let l of [-1.31,-.5,.5,1.31]){let [x,y]=proj(l,z),w=Math.max(1,t*W*.004),h=Math.max(1,t*H*.004);poly([[x-w,y],[x,y-h],[x+w,y],[x,y+h]],Math.abs(l)>1?'#f8cb74':'#9bc7de')}}
+// Track inlays: luminous edge stripes and rhythmic lane chevrons.
+let deco=(dist*.012)%(1/8);for(let k=8;k>=0;k--){let z=k/8+deco;if(z>.96||z<.035)continue;for(let side of [-1,1]){let t=1-z;strip(side*1.12,side*1.18,z,Math.max(0,z-.018),'#f5d477');strip(side*1.18,side*1.24,z,Math.max(0,z-.009),'#fff1ad');}if(k%2===0){for(let laneMark of [-1,0,1]){let [x,y]=proj(laneMark,z),w=(1-z)*W*.035,h=(1-z)*H*.012;poly([[x-w,y+h],[x,y],[x+w,y+h],[x+w*.65,y+h],[x,y+h*.45],[x-w*.65,y+h]],'#85c6dc');}}}
+// Roadside structures grow toward the camera; drawn far to near.
+let p=(dist*.018)%(1/12);for(let k=12;k>=0;k--){let z=k/12+p;if(z>=.99)continue;let t=1-z;for(let side of [-1,1]){let [x,y]=proj(side*1.78,z),h=t*H*.15,w=t*W*.018;
+// concrete barrier and a lit rail
+let a=proj(side*1.62,z),b=proj(side*1.62,Math.min(1,z+.07));poly([[a[0],a[1]],[b[0],b[1]],[b[0],b[1]-t*H*.025],[a[0],a[1]-t*H*.025]],'#586578');
+g.strokeStyle='#34495a';g.lineWidth=Math.max(1,t*W*.009);g.beginPath();g.moveTo(x,y);g.lineTo(x,y-h);g.lineTo(x-side*w*2,y-h);g.stroke();g.fillStyle='#ffce85';g.fillRect(x-side*w*2-w*.5,y-h,w*1.3,Math.max(1,t*H*.008));
+// Low geometric vegetation beyond the barrier.
+let tx=x+side*t*W*.08,th=t*H*.10;poly([[tx-t*W*.025,y],[tx,y-th],[tx+t*W*.025,y]],'#244d47');poly([[tx,y-th],[tx+t*W*.025,y],[tx,y-t*H*.018]],'#346456');
+}}
+}
+function hero(){
+let x=proj(visual,0)[0],r=Math.min(W*.095,H*.105),base=H*.92,air=jump>0?Math.sin(jump/.85*Math.PI)*H*.23:0,y=base-air,b=playing?Math.sin(clock*20):0,dark=save.hero==='shadow'||save.hero==='superShadow';
+let gold=save.hero==='superSonic'||save.hero==='superShadow';dark=dark||save.hero==='superShadow';let blue=gold?'#dca71d':dark?'#292638':'#0861b7',lit=gold?'#fff09a':dark?'#776b83':'#3aa8ee',mid=gold?'#e9b934':dark?'#42384d':'#147bd0',shade=gold?'#91651b':dark?'#171625':'#073e81';
+let selected=products.find(p=>p.id===save.hero);if(selected&&!['sonic','shadow','superSonic','superShadow'].includes(selected.id)){mid=selected.color;blue=mid;lit='#e4e9f2';shade='#26354b';}
+ellipse(x,base+2,r*1.05,r*.21,'#0008');g.save();g.translate(x,y);if(slide>0&&jump<=0){g.rotate(-.25);g.scale(1,.48)}
+// Rear camera: both shoes, heels and the back of the head face the player.
+for(let i=0;i<2;i++){let side=i?1:-1,step=b*side,xx=side*r*.30,foot=xx+side*r*.10,fy=-r*.15-Math.max(0,step)*r*.35;
+g.strokeStyle='#e3b18a';g.lineWidth=r*.22;g.lineCap='round';g.beginPath();g.moveTo(xx,-r*.78);g.lineTo(foot,-r*.38-step*r*.14);g.lineTo(foot,fy);g.stroke();
+ellipse(foot,fy,r*.36,r*.20,'#661e2c');ellipse(foot,fy-r*.10,r*.35,r*.18,'#f3e7d8');ellipse(foot,fy-r*.19,r*.31,r*.16,dark?'#bc3445':'#e83b3d');ellipse(foot,fy-r*.13,r*.14,r*.09,'#f7f3e9');}
+// Arms pump alternately, with white gloves visible from behind.
+for(let side of [-1,1]){let swing=b*side*r*.25;g.strokeStyle='#d9a77f';g.lineWidth=r*.23;g.beginPath();g.moveTo(side*r*.46,-r*1.12);g.lineTo(side*r*.72,-r*.83+swing);g.stroke();ellipse(side*r*.75,-r*.72+swing,r*.24,r*.25,'#c7d4e4');ellipse(side*r*.76,-r*.80+swing,r*.22,r*.21,'#f5f8ff');}
+let body=g.createLinearGradient(-r,-r*1.5,r,-r*.6);body.addColorStop(0,lit);body.addColorStop(.5,mid);body.addColorStop(1,shade);ellipse(0,-r*.99,r*.53,r*.60,body);
+// Back quills fan out symmetrically; no face is visible from this angle.
+let head=g.createRadialGradient(-r*.34,-r*2.15,r*.1,0,-r*1.7,r*1.2);head.addColorStop(0,lit);head.addColorStop(.55,mid);head.addColorStop(1,shade);
+poly([[-r*.67,-r*2.12],[-r*1.25,-r*1.88],[-r*.91,-r*1.52],[-r*1.20,-r*1.20],[-r*.54,-r*1.35],[-r*.61,-r*.94],[0,-r*1.22],[r*.61,-r*.94],[r*.54,-r*1.35],[r*1.20,-r*1.20],[r*.91,-r*1.52],[r*1.25,-r*1.88],[r*.67,-r*2.12]],shade);
+poly([[-r*.65,-r*2.13],[-r*1.12,-r*1.88],[-r*.72,-r*1.58],[-r*1.03,-r*1.31],[-r*.4,-r*1.48],[0,-r*1.12],[r*.4,-r*1.48],[r*1.03,-r*1.31],[r*.72,-r*1.58],[r*1.12,-r*1.88],[r*.65,-r*2.13]],mid);
+ellipse(0,-r*1.83,r*.84,r*.77,head);poly([[-r*.65,-r*2.26],[-r*.74,-r*2.62],[-r*.22,-r*2.40]],blue);poly([[r*.65,-r*2.26],[r*.74,-r*2.62],[r*.22,-r*2.40]],blue);
+// Subtle layered highlights give the rear silhouette depth.
+poly([[-r*.61,-r*1.92],[-r*.16,-r*1.69],[-r*.37,-r*1.34]],lit);poly([[r*.61,-r*1.92],[r*.16,-r*1.69],[r*.37,-r*1.34]],mid);
+if(dark&&!gold)poly([[-r*.25,-r*2.38],[0,-r*2.68],[r*.25,-r*2.38]],'#b62b42');
+// Distinctive lightweight rear-view features for the playable roster.
+let id=(selected?.id||'sonic').replace(/[2-6]$/,'');
+if(id==='tails'||id==='ray'){
+ for(let side of [-1,1]){g.save();g.translate(side*r*.32,-r*.82);g.rotate(side*(.55+b*.12));ellipse(0,r*.30,r*.23,r*.52,mid);ellipse(0,r*.63,r*.18,r*.23,'#fff0ce');g.restore()}
+}
+if(id==='knuckles'||id==='mighty'){for(let side of [-1,1]){for(let j=0;j<3;j++){let xx=side*(.35+j*.25)*r;ellipse(xx,-r*1.45,r*.16,r*.48,mid)}ellipse(side*r*.76,-r*.76,r*.28,r*.24,'#f3f5ff')}}
+if(id==='cream'){for(let side of [-1,1]){ellipse(side*r*.55,-r*2.56,r*.19,r*.48,mid);ellipse(side*r*.55,-r*2.65,r*.11,r*.30,'#f6d8b2')}}
+if(id==='amy'||id==='blaze'||id==='silver'){poly([[-r*.38,-r*2.40],[0,-r*2.85],[r*.38,-r*2.40],[0,-r*2.52]],lit)}
+if(id==='rouge'){for(let side of [-1,1]){poly([[side*r*.35,-r*1.3],[side*r*1.3,-r*1.8],[side*r*1.1,-r*.95],[side*r*.4,-r*.85]],shade);poly([[side*r*.5,-r*1.25],[side*r*1.15,-r*1.58],[side*r*.95,-r*1.05]],'#df8ba9')}}
+if(id==='metal'||id==='omega'){ellipse(0,-r*1.8,r*.62,r*.46,'#526b88');poly([[-r*.5,-r*1.85],[0,-r*1.55],[r*.5,-r*1.85],[0,-r*1.7]],'#dce8f4')}
+if(id==='jet'||id==='wave'||id==='storm'){poly([[-r*.7,-r*2.25],[0,-r*2.8],[r*.7,-r*2.25],[0,-r*2.4]],lit)}
+if(gold){g.globalAlpha=.55;for(let i=0;i<5;i++){let a=clock*1.8+i*1.256;ellipse(Math.cos(a)*r*1.15,-r*1.7+Math.sin(a)*r*.9,r*.055,r*.055,'#fff1a1')}g.globalAlpha=1}
+g.restore()}
+
+// Lightweight perspective-projected 3D meshes, no external assets or libraries.
+const meshSphere=(()=>{let v=[],f=[];let n=12,m=8;for(let j=0;j<=m;j++){let a=Math.PI*j/m;for(let i=0;i<n;i++){let b=2*Math.PI*i/n;v.push([Math.sin(a)*Math.cos(b),Math.cos(a),Math.sin(a)*Math.sin(b)])}}for(let j=0;j<m;j++)for(let i=0;i<n;i++){let a=j*n+i,b=j*n+(i+1)%n,c=(j+1)*n+(i+1)%n,d=(j+1)*n+i;f.push([a,b,c],[a,c,d])}return {v,f}})();
+const cubeMesh={v:[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]],f:[[0,1,2,3],[5,4,7,6],[4,0,3,7],[1,5,6,2],[3,2,6,7],[4,5,1,0]]};
+const quillMesh=(()=>{let v=[],f=[],n=8;for(let j=0;j<3;j++){let t=j/2,rad=[.72,1,.04][j];for(let i=0;i<n;i++){let a=2*Math.PI*i/n;v.push([Math.cos(a)*rad,Math.sin(a)*rad,t*2-1]);}}for(let j=0;j<2;j++)for(let i=0;i<n;i++){let a=j*n+i,b=j*n+(i+1)%n;f.push([a,b,b+n,a+n]);}return {v,f}})();
+let meshFaces=[];
+function meshPart(mesh,x,y,z,sx,sy,sz,col,rot=0){let co=Math.cos(rot),si=Math.sin(rot);let vs=mesh.v.map(v=>{let a=v[0]*sx,b=v[1]*sy,c=v[2]*sz;return [x+a*co-b*si,y+a*si+b*co,z+c]});let rgb=parseInt(col.slice(1),16),r=rgb>>16,gg=(rgb>>8)&255,b=rgb&255;
+for(let f of mesh.f){let a=vs[f[0]],d=vs[f[1]],e=vs[f[2]],u=d.map((q,i)=>q-a[i]),v=e.map((q,i)=>q-a[i]);let nx=u[1]*v[2]-u[2]*v[1],ny=u[2]*v[0]-u[0]*v[2],nz=u[0]*v[1]-u[1]*v[0],len=Math.hypot(nx,ny,nz)||1;let light=Math.max(.48,Math.min(1.15,.78+(-nx*.35+ny*.55-nz*.35)/len*.42));let pts=f.map(i=>vs[i]);let depth=pts.reduce((a,p)=>a+p[2],0)/pts.length;meshFaces.push({pts,depth,color:`rgb(${Math.min(255,r*light)|0},${Math.min(255,gg*light)|0},${Math.min(255,b*light)|0})`})}}
+// Character model: sculpted, animated rear-view runner. Shared geometry stays offline.
+function hero3DMesh(){
+ let x=proj(visual,0)[0],r=Math.min(W*.095,H*.105),base=H*.92,air=jump>0?Math.sin(jump/(.85*(power.jump||1))*Math.PI)*H*.23:0;
+ let raw=save.hero||'sonic',id=raw.replace(/[2-6]$/,''),p=products.find(q=>q.id===raw)||products[0];
+ let gold=id==='superSonic'||id==='superShadow',dark=id==='shadow'||id==='superShadow',fox=id==='tails'||id==='ray',robot=id==='metal'||id==='omega',rabbit=id==='cream',bat=id==='rouge',ech=id==='knuckles'||id==='mighty';
+ let col=gold?'#e9b72f':p.color,skin=robot?'#8a9db0':fox?'#efc88b':'#e7b58b',white='#f3f5ff',shoe=dark?'#cf3343':fox?'#df7050':'#e63e48',trim=gold?'#ffe9a1':dark?'#e43e50':col;
+ let run=playing?Math.sin(clock*15):0, bob=playing?Math.abs(Math.sin(clock*15))*.035:0;
+ ellipse(x,base+2,r*.92,r*.19,'#0008');meshFaces=[];
+ const ball=(x,y,z,a,b,c,k,rot=0)=>meshPart(meshSphere,x,y,z,a,b,c,k,rot),block=(x,y,z,a,b,c,k)=>meshPart(cubeMesh,x,y,z,a,b,c,k);
+ // Feet: soles, heel caps, cuffs and straps, with alternating strides.
+ for(let side of [-1,1]){let step=run*side,fy=.16+Math.max(0,step)*.20,zz=.12+step*.18;
+ ball(side*.30,.52,step*.20,.15,.38,.16,skin);ball(side*.35,fy-.06,zz,.35,.105,.51,'#343448');
+ ball(side*.35,fy+.05,zz,.33,.18,.48,shoe);ball(side*.35,fy+.16,zz+.05,.30,.075,.39,white);
+ ball(side*.35,fy+.12,zz+.40,.23,.09,.08,trim);ball(side*.31,.53+Math.max(0,step)*.12,zz,.22,.13,.23,white);
+ }
+ for(let side of [-1,1]){let step=run*side;
+ ball(side*.55,1.08+step*.15,0,.17,.37,.17,skin,side*.18);
+ ball(side*.69,.88+step*.20,.06,.24,.14,.23,white);
+ ball(side*.75,.74+step*.20,.10,.26,.23,.26,white);
+ for(let j=0;j<3;j++)ball(side*(.62+j*.12),.66+step*.20,.22,.075,.10,.10,'#d7e0ee');
+ }
+ ball(0,1.08+bob,0,.46,.56,.35,col);
+ if(robot){block(0,1.12,.33,.30,.30,.08,'#768da5');block(0,1.12,.42,.18,.09,.03,'#e64b45');}
+ // The tail and quills are distinct from the body, with layered highlights.
+ if(fox){for(let side of [-1,1]){ball(side*.40,.94,.39,.23,.44,.25,col,side*.35);ball(side*.52,.69,.45,.17,.20,.19,white,side*.35)}}
+ else ball(0,.84,.38,.15,.15,.25,col);
+ ball(0,1.93+bob,0,.76,.65,.59,col);
+ if(!['tails','cream','rouge','omega','metal','charmy','vector','big','chao','jet','wave','storm'].includes(id)){
+ for(let side of [-1,1]){meshPart(quillMesh,side*.53,1.85,.49,.30,.27,.46,col,side*.18);meshPart(quillMesh,side*.36,1.55,.50,.26,.23,.38,col,side*.20);}
+ meshPart(quillMesh,0,1.49,.55,.27,.22,.37,col);
+ }
+ if(['sonic','shadow','superSonic','superShadow','silver','blaze','amy','tails','ray','knuckles','mighty'].includes(id)){
+ for(let side of [-1,1]){meshPart(quillMesh,side*.48,2.38,-.04,.18,.22,.17,col,side*.15);}
+ }
+ if(rabbit){for(let side of [-1,1]){ball(side*.40,2.57,0,.15,.43,.17,col,side*-.15);ball(side*.42,2.60,.14,.075,.27,.05,'#e99e9d');}}
+ if(dark){for(let side of [-1,1])meshPart(quillMesh,side*.47,1.83,.78,.09,.12,.19,'#d83a4b',side*.2);ball(0,2.43,.30,.14,.12,.20,'#d83a4b');}
+ if(id==='amy'){ball(0,2.28,.25,.68,.12,.43,'#df394b');ball(0,1.04,.05,.54,.35,.39,'#e74970');}
+ if(id==='silver'||id==='blaze'){for(let i=-1;i<=1;i++)meshPart(quillMesh,i*.25,2.48,.06,.16,.25,.20,col,i*.2);}
+ if(bat){for(let side of [-1,1]){ball(side*.74,1.40,.12,.40,.34,.10,'#59445e',side*.3);ball(side*.78,1.43,.22,.27,.20,.07,'#d58aa9',side*.3);}}
+ if(ech){for(let side of [-1,1]){ball(side*.58,1.45,.25,.20,.42,.20,col);ball(side*.76,.78,.25,.25,.23,.25,white);}}
+ if(robot){block(0,1.95,.58,.35,.20,.07,'#6d829a');block(0,1.95,.66,.23,.055,.025,'#e54a50');}
+ if(id==='jet'||id==='wave'||id==='storm'){ball(0,2.38,.05,.50,.15,.42,'#e5b54c');ball(0,2.43,.29,.34,.09,.17,'#5b7183');}
+ if(id==='charmy'){for(let side of [-1,1])ball(side*.54,1.30,.35,.28,.40,.08,'#dcebf6');}
+ meshFaces.sort((a,b)=>a.depth-b.depth);let scale=r*.94,yy=base-air;
+ if(slide>0&&jump<=0){g.save();g.translate(x,yy);g.scale(1,.52);g.translate(-x,-yy)}
+ for(let f of meshFaces){let pts=f.pts.map(p=>{let k=1/(1-p[2]*.075);return [x+p[0]*scale*k,yy-p[1]*scale*k]});poly(pts,f.color)}
+ if(slide>0&&jump<=0)g.restore();
+}
+// Cache the expensive character mesh as small animation frames.
+const heroFrames=new Map();let heroCacheSize='';
+function hero3D(){
+ const r=Math.min(W*.095,H*.105), base=H*.92, x=proj(visual,0)[0];
+ const d=Math.min(devicePixelRatio||1,qualityLimit), size=[W,H,d].join(':');
+ if(size!==heroCacheSize){heroFrames.clear();heroCacheSize=size;}
+ const phase=playing?Math.floor(((clock*15)%(Math.PI*2))/(Math.PI*2)*8):8;
+ const key=(save.hero||'sonic')+':'+phase;
+ let sprite=heroFrames.get(key);
+ if(!sprite){
+  const sw=Math.ceil(r*3.2),sh=Math.ceil(r*3.3), ox=sw/2,oy=sh-r*.25;
+  const tile=document.createElement('canvas');tile.width=Math.ceil(sw*d);tile.height=Math.ceil(sh*d);
+  const oldG=g,oldVisual=visual,oldJump=jump,oldSlide=slide,oldClock=clock,oldPlaying=playing;
+  try{g=tile.getContext('2d');g.setTransform(d,0,0,d,(ox-W/2)*d,(oy-base)*d);visual=0;jump=0;slide=0;playing=phase!==8;clock=phase===8?0:(phase+.5)*Math.PI*2/8/15;hero3DMesh();}
+  finally{g=oldG;visual=oldVisual;jump=oldJump;slide=oldSlide;clock=oldClock;playing=oldPlaying;}
+  sprite={tile,sw,sh,ox,oy};if(heroFrames.size>=24)heroFrames.clear();heroFrames.set(key,sprite);
+ }
+ const air=jump>0?Math.sin(jump/(.85*(power.jump||1))*Math.PI)*H*.23:0;
+ g.save();g.translate(x,base-air);if(slide>0&&jump<=0)g.scale(1,.52);
+ g.drawImage(sprite.tile,-sprite.ox,-sprite.oy,sprite.sw,sprite.sh);g.restore();
+}
+// Lightweight perspective details, rendered without external assets.
+function shadedFace(points,top,bottom){let ys=points.map(p=>p[1]),lo=Math.min(...ys),hi=Math.max(...ys);let grad=g.createLinearGradient(0,lo,0,hi+1);grad.addColorStop(0,top);grad.addColorStop(1,bottom);poly(points,grad)}
+function drawPickup(a){let [x,y]=proj(a.l,a.z),r=Math.max(2,(1-a.z)*Math.min(W*.055,H*.07));
+if(a.ring){let rx=r*.72,ry=r*.88;g.save();g.translate(x,y-r*1.12);g.scale(.83+.17*Math.cos(clock*3+a.l),1);g.shadowColor='#ffbf38';g.shadowBlur=r*.45;g.strokeStyle='#9b550c';g.lineWidth=r*.32;g.beginPath();g.ellipse(0,0,rx,ry,0,0,Math.PI*2);g.stroke();g.shadowBlur=0;g.strokeStyle='#ffd451';g.lineWidth=r*.21;g.stroke();g.strokeStyle='#fff4a8';g.lineWidth=Math.max(1,r*.07);g.beginPath();g.ellipse(-r*.03,-r*.03,rx,ry,0,3.3,5.3);g.stroke();g.restore();return}
+if(a.magnet||a.bossShot){let col=a.magnet?'#c16bff':'#ff6238';let grad=g.createRadialGradient(x-r*.25,y-r*1.3,1,x,y-r,r);grad.addColorStop(0,'#fff2cb');grad.addColorStop(.4,col);grad.addColorStop(1,'#482345');circle(x,y-r,r*.9,grad);if(a.magnet){g.fillStyle='white';g.font='bold '+Math.max(9,r)+'px Arial';g.textAlign='center';g.fillText('M',x,y-r*.65)}return}
+ellipse(x,y,r*1.3,r*.22,'#111a2990');let h=a.bar?r*.9:r*2.05, w=a.bar?r*1.35:r, d=r*.38;
+shadedFace([[x-w,y],[x-w,y-h],[x+w,y-h],[x+w,y]],a.box?'#ffd55c':'#d76940',a.box?'#a85b13':'#873d32');
+poly([[x+w,y],[x+w,y-h],[x+w+d,y-h-d*.5],[x+w+d,y-d*.5]],a.box?'#985219':'#71362d');
+poly([[x-w,y-h],[x-w+d,y-h-d*.5],[x+w+d,y-h-d*.5],[x+w,y-h]],a.box?'#ffe898':'#f1ac63');
+if(a.box){g.fillStyle='#fff1ab';g.fillRect(x-r*.14,y-h,r*.28,h);g.fillStyle='#754014';g.font='bold '+Math.max(9,r*.8)+'px Arial';g.textAlign='center';g.fillText('?',x,y-h*.28)}else{for(let i=0;i<3;i++){let xx=x-w+(i+.15)*w*2/3;poly([[xx,y-h*.85],[xx+w*.27,y-h*.85],[xx+w*.1,y-h*.38],[xx-w*.17,y-h*.38]],'#ffd477')}g.fillStyle='#552c2a';g.fillRect(x-w,y-h*.12,w*2,h*.12)}
+}
+function drawSpeed(){if(!playing)return;let strong=boostTime>0, n=strong?28:8;g.save();g.globalAlpha=strong?.55:.15;for(let i=0;i<n;i++){let t=(clock*(strong?1.8:.65)+i*.173)%1,side=i%2?1:-1;let x=W/2+side*W*(.18+t*.43),y=H*(.46+t*.52);g.strokeStyle=strong?'#ffe48a':'#c6eaff';g.lineWidth=strong?2.5:1.2;g.beginPath();g.moveTo(x,y);g.lineTo(x+side*W*.055*t,y+H*.045*t);g.stroke()}g.restore()}
+function frame(dt){clock+=dt;if(playing){grace=Math.max(0,grace-dt);boostTime=Math.max(0,boostTime-dt);dist+=dt*12*(power.score||1)*(boostTime>0?1.8:1);jump=Math.max(0,jump-dt);slide=Math.max(0,slide-dt);spawn-=dt;if(spawn<=0){items.push({l:rand(3)-1,z:.98,ring:Math.random()<.58,bar:Math.random()<.35,hit:false});if(Math.random()<.18)items.push({l:rand(3)-1,z:.98,box:true,hit:false});if(Math.random()<.14)items.push({l:rand(3)-1,z:.98,magnet:true,hit:false});spawn=.85}magnetTime=Math.max(0,magnetTime-dt);bossClock+=dt;if(bossLeft<=0&&bossClock>=35){bossClock=0;bossLeft=12;bossWave=0;}if(bossLeft>0){bossLeft-=dt;bossWave-=dt;if(bossWave<=0){items.push({l:rand(3)-1,z:.98,bossShot:true,hit:false});bossWave=1.15;}if(bossLeft<=0){bossLeft=0;bossWins++;earned+=25;boostMeter=Math.min(10,boostMeter+3);eventMsg('🏆 پیروزی مقابل اگمن! +۲۵ سکه');}}for(let a of items){a.z-=dt*.24;if(a.box&&!a.hit&&a.z<=0&&a.z>-.06&&a.l===lane){a.hit=true;boxCount++;let reward=5+rand(11);earned+=reward;boostMeter=Math.min(10,boostMeter+2);eventMsg('🎁 جعبه جایزه: +'+reward+' سکه');}if(a.magnet&&!a.hit&&a.z<=0&&a.z>-.06&&a.l===lane){a.hit=true;magnetTime=6;}if(a.ring&&magnetTime>0&&!a.hit&&a.z<.32&&a.z>-.06){a.hit=true;earned+=1+save.ringLevel;boostMeter=Math.min(10,boostMeter+1);daily().rings++;}if(!a.box&&!a.hit&&a.z<=0&&a.z>-.06&&a.l===lane){a.hit=true;if(a.ring){earned+=1+save.ringLevel;boostMeter=Math.min(10,boostMeter+1);daily().rings++}else if(a.bar ? slide<=0 : (jump<.12||jump>.72*(power.jump||1))){if(boostTime>0||grace>0){}else if(shield>0){shield--;grace=.35}else{finish();break}}}}for(let a of items){if(!a.counted&&!a.ring&&!a.magnet&&!a.box&&!a.bossShot&&a.z<=0){a.counted=true;if(!a.hit)daily().obstacles++}}items=items.filter(a=>a.z>-.08&&!a.hit);$('score').textContent='DIST '+Math.floor(dist);$('rings').textContent='◉ '+earned+'  ◇ '+shield}if(playing)updateBoost();visual+=(lane-visual)*Math.min(1,dt*15);road();for(let a of [...items].sort((a,b)=>b.z-a.z))drawPickup(a);drawSpeed();if(playing){let hx=proj(visual,0)[0],hy=H*.93,rr=Math.min(W*.095,H*.105);g.save();g.globalAlpha=.42;let trail=g.createLinearGradient(0,hy,0,H);trail.addColorStop(0,boostTime>0?'#ffe678':'#49c9ff');trail.addColorStop(1,'#42bfff00');poly([[hx-rr*.65,hy],[hx+rr*.65,hy],[hx+rr*1.25,H],[hx-rr*1.25,H]],trail);g.restore();}hero3D();if(playing&&bossLeft>0){g.save();let x=W/2,y=H*.21,r=Math.min(W*.07,H*.075);ellipse(x,y,r*1.65,r*.75,'#bf342d');ellipse(x,y-r*.3,r*.95,r*.8,'#e8c19a');ellipse(x,y-r*.65,r*.8,r*.18,'#29202a');ellipse(x,y-r*.1,r*.85,r*.22,'#74401d');circle(x-r*.32,y-r*.45,r*.16,'#58d4ff');circle(x+r*.32,y-r*.45,r*.16,'#58d4ff');g.fillStyle='#fff';g.textAlign='center';g.font='bold 15px sans-serif';g.fillText('EGGMAN  '+Math.ceil(bossLeft)+'s',x,y+r*1.2);g.restore();}}
+let idleDraw=0;function loop(t){let dt=last?Math.min(.05,(t-last)/1000):0;last=t;try{if(playing||t-idleDraw>500){frame(playing?dt:0);idleDraw=t}}catch(e){console.error(e);if(playing){playing=false;$('panel').style.display='flex';$('hud').style.display='none';$('status').textContent='خطا در اجرای بازی؛ دوباره START را بزن.'}}finally{requestAnimationFrame(loop)}}requestAnimationFrame(loop);
+
+// Daily wheel: equal probability, local calendar day, offline.
+const prizes=[{label:'۲۰ سکه',coins:20},{label:'۵۰ سکه',coins:50},{label:'شخصیت',hero:true},{label:'۳۰ سکه',coins:30},{label:'۱۰۰ سکه',coins:100},{label:'شخصیت',hero:true},{label:'۴۰ سکه',coins:40},{label:'۷۵ سکه',coins:75}];
+let spinning=false,rotation=0;
+function dayKey(){let d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function wheelStatus(){let used=save.wheelDay===dayKey();$('spin').disabled=spinning||used;$('wheelback').disabled=spinning;if(!spinning)$('wheelresult').textContent=used?'چرخش امروز استفاده شده؛ فردا برگرد!':'آماده چرخش رایگان!'}
+const colors=['#175da4','#a16b20','#733d9b','#177b83','#a16b20','#733d9b','#175da4','#177b83'];
+$('wheel').style.background='conic-gradient('+colors.map((c,i)=>c+' '+(i*45)+'deg '+((i+1)*45)+'deg').join(',')+')';
+prizes.forEach((p,i)=>{let el=document.createElement('span');el.textContent=p.label;el.style.transform='rotate('+(i*45+22.5)+'deg) translateY(calc(-1 * min(22vw, 10vh, 85px))) translateX(-50%)';$('wheel').append(el)});
+$('wheelbtn').onclick=()=>{$('wheelview').style.display='block';['start','shop','wheelbtn','wallet','hint','storage'].forEach(id=>$(id).style.display='none');wheelStatus()};
+$('wheelback').onclick=()=>{if(spinning)return;$('wheelview').style.display='none';['start','shop','wheelbtn','wallet','hint','storage'].forEach(id=>$(id).style.removeProperty('display'))};
+$('spin').onclick=()=>{if(spinning||save.wheelDay===dayKey())return;spinning=true;let i=rand(prizes.length),p=prizes[i],msg='';if(p.hero){let candidate=products[1+rand(products.length-1)];if(owned(candidate.id)){save.coins+=25;msg='شخصیت تکراری: ۲۵ سکه'}else{if(candidate.id==='shadow')save.shadow=true;else save.owned.push(candidate.id);msg='شخصیت جدید: '+candidate.name}}else{save.coins+=p.coins;msg='جایزه: '+p.label}save.wheelDay=dayKey();persist();let target=(360-(i*45+22.5))%360;rotation+=360*5+((target-rotation%360+360)%360);$('wheel').style.transform='rotate('+rotation+'deg)';$('wheelresult').textContent='در حال چرخش…';wheelStatus();setTimeout(()=>{spinning=false;wheelStatus();$('wheelresult').textContent=msg+' | موجودی: '+save.coins},2900)};
+
+// Daily missions: local date, progress saved at the end of each run.
+const missionDefs=[{key:'rings',name:'جمع‌آوری ۳۰ حلقه',goal:30,reward:40},{key:'obstacles',name:'عبور از ۱۵ مانع',goal:15,reward:50},{key:'runs',name:'پایان ۳ بازی',goal:3,reward:30},{key:'distance',name:'دویدن ۳۰۰ واحد',goal:300,reward:60}];
+function daily(){let key=dayKey();if(!save.daily||save.daily.day!==key){save.daily={day:key,rings:0,obstacles:0,runs:0,distance:0,claimed:{}}}if(!save.daily.claimed)save.daily.claimed={};return save.daily}
+function showMissions(){let d=daily(),list=$('missionlist');list.replaceChildren();$('missiondate').textContent='هر روز تازه می‌شوند | 🪙 '+save.coins;for(let m of missionDefs){let el=document.createElement('div');el.className='mission';let name=document.createElement('strong');name.textContent=m.name;let progress=document.createElement('p');progress.textContent=Math.min(d[m.key],m.goal)+' / '+m.goal+' | جایزه '+m.reward+' سکه';let track=document.createElement('div');track.className='track';let bar=document.createElement('i');bar.style.width=Math.min(100,d[m.key]/m.goal*100)+'%';track.append(bar);let btn=document.createElement('button');let claimed=!!d.claimed[m.key];btn.textContent=claimed?'دریافت شد':'دریافت جایزه';btn.disabled=claimed||d[m.key]<m.goal;btn.onclick=()=>{let current=daily();if(current.claimed[m.key]||current[m.key]<m.goal)return;current.claimed[m.key]=true;save.coins+=m.reward;persist();$('missionmsg').textContent='جایزه به موجودی اضافه شد!';showMissions()};el.append(name,progress,track,btn);list.append(el)}}
+$('missionbtn').onclick=()=>{$('missionview').style.display='block';$('missionmsg').textContent='';showMissions()};$('missionback').onclick=()=>{$('missionview').style.display='none'};
+
+// Settings use the existing save slot, without resetting purchases or progress.
+const defaults={sound:false,vibration:false,quality:1.5};
+function loadSettings(){let v=save.settings||{};save.settings={sound:v.sound===true,vibration:v.vibration===true,quality:[1,1.5,2].includes(v.quality)?v.quality:1.5};qualityLimit=save.settings.quality;$('soundopt').checked=save.settings.sound;$('vibopt').checked=save.settings.vibration;$('qualityopt').value=String(qualityLimit);resize()}
+loadSettings();
+function changeSettings(){save.settings={sound:$('soundopt').checked,vibration:$('vibopt').checked,quality:Number($('qualityopt').value)};qualityLimit=save.settings.quality;resize();persist()}
+['soundopt','vibopt','qualityopt'].forEach(id=>$(id).onchange=changeSettings);
+$('settingsbtn').onclick=()=>{$('settingsview').style.display='block'};
+$('settingsback').onclick=()=>{$('settingsview').style.display='none'};
+$('resetsettings').onclick=()=>{save.settings={...defaults};loadSettings();persist()};
+let audioCtx=null;
+document.addEventListener('click',e=>{if(!e.target.closest('button'))return;if(save.settings.vibration&&navigator.vibrate)try{navigator.vibrate(15)}catch(_){};if(save.settings.sound)try{let AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioCtx=audioCtx||new AC();if(audioCtx.state==='suspended')audioCtx.resume();let o=audioCtx.createOscillator(),v=audioCtx.createGain(),t=audioCtx.currentTime;o.frequency.value=620;v.gain.setValueAtTime(.055,t);v.gain.exponentialRampToValueAtTime(.001,t+.09);o.connect(v);v.connect(audioCtx.destination);o.start(t);o.stop(t+.1)}catch(_){};});
+
+// Records are local; existing best is retained when upgrading.
+const recordStyle=document.createElement('style');recordStyle.textContent=`#recordsbtn{background:linear-gradient(135deg,#a87824,#644313)}#recordsview{display:none;width:min(94vw,420px);max-height:85vh;overflow:auto;touch-action:pan-y;background:#13243b;border:2px solid #e4b54e;border-radius:12px;padding:14px;text-align:right}#recordsview h2{color:#ffd47c;text-align:center;margin:4px}#recordlist{padding-right:28px}#recordsback{display:block;margin:10px auto 0}#panel:has(#recordsview[style*="block"])> :not(#recordsview):not(h1){display:none!important}#panel:has(#recordsview[style*="block"]){background:#07101cdb}#panel:has(#shopview[style*="block"]) #recordsbtn,#panel:has(#wheelview[style*="block"]) #recordsbtn,#panel:has(#missionview[style*="block"]) #recordsbtn{display:none}#panel:has(#recordsview[style*="block"]) h1{font-size:clamp(24px,6vw,48px)}`;document.head.append(recordStyle);
+$('recordsbtn').onclick=()=>{let best=Number(save.best)||0;$('recordbest').textContent='بهترین رکورد: '+best;$('recordprev').textContent=save.previous===undefined?'رکورد قبلی: هنوز ثبت نشده':'بهترین رکورد پیش از بازی آخر: '+save.previous;let list=$('recordlist');list.replaceChildren();let history=Array.isArray(save.history)?save.history.filter(n=>Number.isFinite(n)):[];if(best&&!history.includes(best))history.push(best);history.sort((a,b)=>b-a);if(!history.length){let li=document.createElement('li');li.textContent='هنوز رکوردی ثبت نشده';list.append(li)}else for(let n of history.slice(0,5)){let li=document.createElement('li');li.textContent=n+' واحد';list.append(li)}$('recordsview').style.display='block'};
+$('recordsback').onclick=()=>{$('recordsview').style.display='none'};
+
+// World selection: unlocked worlds and selection share the existing save slot.
+const worlds=[{id:'city',name:'شهر نئونی',price:0,icon:'🌆',desc:'شهر در غروب'},{id:'beach',name:'ساحل',price:100,icon:'🏖️',desc:'دریا و شن'},{id:'forest',name:'جنگل',price:200,icon:'🌲',desc:'درختان و فضای سبز'}];
+if(!Array.isArray(save.worlds))save.worlds=['city'];if(!save.worlds.includes('city'))save.worlds.push('city');if(!save.worlds.includes(save.world))save.world='city';
+const ws=document.createElement('style');ws.textContent=`#worldview{display:none;width:min(94vw,420px);max-height:85vh;overflow:auto;touch-action:pan-y;background:#13243b;border:2px solid #e4b54e;border-radius:12px;padding:14px}#worldview h2{color:#ffd47c}#worldlist{display:grid;gap:8px;margin:10px 0}.worlditem{border:1px solid #6888a9;border-radius:8px;padding:10px;background:#102239}.worlditem button{margin:5px;font-size:15px}#worldmsg{color:#ffe29a}#panel:has(#worldview[style*="block"])> :not(#worldview):not(h1){display:none!important}#panel:has(#worldview[style*="block"]){background:#07101cdb}#panel:has(#shopview[style*="block"]) #worldbtn,#panel:has(#wheelview[style*="block"]) #worldbtn,#panel:has(#missionview[style*="block"]) #worldbtn,#panel:has(#settingsview[style*="block"]) #worldbtn,#panel:has(#recordsview[style*="block"]) #worldbtn{display:none}`;document.head.append(ws);
+function showWorlds(){let list=$('worldlist');list.replaceChildren();$('worldbalance').textContent='🪙 موجودی: '+save.coins;for(let w of worlds){let el=document.createElement('div');el.className='worlditem';let title=document.createElement('strong');title.textContent=w.icon+' '+w.name;let desc=document.createElement('p');desc.textContent=w.desc;let btn=document.createElement('button');let open=save.worlds.includes(w.id);btn.textContent=open?(save.world===w.id?'انتخاب شده':'انتخاب'):'🔒 باز کردن: '+w.price+' سکه';btn.disabled=save.world===w.id||(!open&&save.coins<w.price);btn.onclick=()=>{if(!save.worlds.includes(w.id)){if(save.coins<w.price)return;save.coins-=w.price;save.worlds.push(w.id)}save.world=w.id;persist();$('worldmsg').textContent='محیط انتخاب شد.';showWorlds()};el.append(title,desc,btn);list.append(el)}}
+$('worldbtn').onclick=()=>{$('worldview').style.display='block';$('worldmsg').textContent='';showWorlds()};$('worldback').onclick=()=>{$('worldview').style.display='none'};
+
+// End-of-run summary (the existing finish() handles saving and rewards once).
+const endStyle=document.createElement('style');endStyle.textContent=`#endOverlay{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:#06101cbb;direction:rtl;touch-action:pan-y}#endCard{width:min(90vw,390px);max-height:92vh;overflow:auto;background:linear-gradient(145deg,#173b61,#101c30);border:2px solid #e4b54e;border-radius:16px;padding:16px;text-align:center;box-shadow:0 12px 40px #0009}#endCard h2{color:#ffd47c;margin:0 0 8px}#endCard .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}#endCard .stat{background:#102239;border:1px solid #6888a9;border-radius:8px;padding:8px}#endCard button{margin:4px;min-width:100px;font-size:16px}#againBtn{background:linear-gradient(135deg,#8548be,#4d267b)}#endCard p{margin:5px}#endCard .new{color:#ffdc75;font-weight:bold}`;document.head.append(endStyle);
+const endOverlay=document.createElement('div');endOverlay.id='endOverlay';endOverlay.innerHTML=`<section id="endCard" role="dialog" aria-modal="true" aria-labelledby="endTitle"><h2 id="endTitle">پایان بازی</h2><p id="endRecord" class="new"></p><div class="stats"><div class="stat">🪙 سکه این دور<p id="endCoins"></p></div><div class="stat">🏃 مسافت<p id="endDist"></p></div><div class="stat">🏆 بهترین رکورد<p id="endBest"></p></div><div class="stat">موجودی سکه<p id="endWallet"></p></div></div><button id="againBtn">دوباره بازی کن</button><button id="menuBtn">منوی اصلی</button></section>`;document.body.append(endOverlay);
+const originalFinish=finish;finish=function(){if(!playing)return;const score=Math.floor(dist),oldBest=Number(save.best)||0,coins=earned;originalFinish();$('endRecord').textContent=score>oldBest?'🏆 رکورد جدید!':'رکورد قبلی: '+oldBest;$('endCoins').textContent='+'+coins;$('endDist').textContent=score+' واحد';$('endBest').textContent=save.best;$('endWallet').textContent=save.coins;endOverlay.style.display='flex';$('againBtn').focus()};
+$('againBtn').onclick=()=>{endOverlay.style.display='none';start()};$('menuBtn').onclick=()=>{endOverlay.style.display='none';$('start').textContent='START';$('status').textContent='SONIC RUN | آماده بازی'};
+
+// Ring boost: 10 pickups charge a 3-second boost; obstacles are harmless during boost.
+let boostMeter=0,boostTime=0;
+const boostUI=document.createElement('div');boostUI.id='boostUI';boostUI.innerHTML='<div id="boostTrack"><i id="boostFill"></i></div><button id="boostBtn" disabled>⚡ BOOST</button>';document.body.append(boostUI);
+const bs=document.createElement('style');bs.textContent=`#boostUI{display:none;position:absolute;right:12px;bottom:14px;z-index:5;width:130px;text-align:center;touch-action:manipulation}#boostTrack{height:10px;background:#172b44;border:1px solid #e8c15d;border-radius:8px;overflow:hidden;margin-bottom:5px}#boostFill{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff9c22,#fff09a)}#boostBtn{min-width:0;width:100%;padding:9px 5px;background:linear-gradient(135deg,#d9a51f,#b65b0c);font-size:16px;touch-action:manipulation}#boostBtn:disabled{opacity:.55}`;document.head.append(bs);
+function updateBoost(){boostUI.style.display=playing?'block':'none';$('boostFill').style.width=(boostTime>0?boostTime/3*100:boostMeter*10)+'%';$('boostBtn').disabled=boostMeter<10||boostTime>0;$('boostBtn').textContent=boostTime>0?'⚡ '+boostTime.toFixed(1)+'s':'⚡ BOOST '+boostMeter+'/10'}
+function activateBoost(){if(!playing||boostMeter<10||boostTime>0)return;boostMeter=0;boostTime=3;updateBoost()}
+$('boostBtn').onclick=activateBoost;
+document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='b')activateBoost()});
+const boostFinish=finish;finish=function(){boostFinish();updateBoost()};
+
+const magnetHUD=document.createElement('div');magnetHUD.id='magnetHUD';magnetHUD.style.cssText='display:none;position:absolute;top:48px;left:12px;z-index:5;background:#542981;color:white;border:1px solid #d5a5ff;border-radius:8px;padding:5px 9px;font: bold 15px sans-serif;pointer-events:none';document.body.append(magnetHUD);
+function magnetDisplay(){magnetHUD.style.display=playing&&magnetTime>0?'block':'none';if(magnetTime>0)magnetHUD.textContent='🧲 '+magnetTime.toFixed(1)+'s';requestAnimationFrame(magnetDisplay)}requestAnimationFrame(magnetDisplay);
+
+// Bonus boxes and Eggman encounter: survive 12 seconds to win.
+let bossClock=0,bossLeft=0,bossWave=0,bossWins=0,boxCount=0,eventTimer;
+const eventBanner=document.createElement('div');eventBanner.style.cssText='display:none;position:absolute;top:18%;left:50%;transform:translateX(-50%);z-index:6;background:#192a48;color:#ffe08a;padding:8px 14px;border:1px solid #e6b951;border-radius:10px;pointer-events:none;text-align:center;direction:rtl;font:bold 16px Tahoma';document.body.append(eventBanner);
+function eventMsg(msg){eventBanner.textContent=msg;eventBanner.style.display='block';clearTimeout(eventTimer);eventTimer=setTimeout(()=>eventBanner.style.display='none',1800);}
+</script></html>
